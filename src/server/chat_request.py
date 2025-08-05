@@ -65,6 +65,9 @@ class ChatRequest(BaseModel):
     enable_deep_thinking: Optional[bool] = Field(
         False, description="Whether to enable deep thinking"
     )
+    locale: Optional[str] = Field(
+        default="zh-CN", description="The user's language locale (e.g., zh-CN, en-US)"
+    )
 
 
 class TTSRequest(BaseModel):

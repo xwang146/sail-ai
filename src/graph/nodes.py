@@ -174,20 +174,23 @@ def planner_node(
     configurable = Configuration.from_runnable_config(config)
     plan_iterations = state["plan_iterations"] if state.get("plan_iterations", 0) else 0
 
+    locale = state.get("locale", "zh-CN")
+    logger.info(f"********Locale: {locale}")
+
     current_report_type = state.get("current_report_type", ReportType.MARKET)
     if current_report_type == ReportType.MARKET:
-        messages = apply_prompt_template("planner_market", state)
+        messages = apply_prompt_template(locale+"/planner_market", state)
     elif current_report_type == ReportType.STRATEGY:
-        messages = apply_prompt_template("planner_strategy", state)
+        messages = apply_prompt_template(locale+"/planner_strategy", state)
     elif current_report_type == ReportType.EXECUTION:
-        messages = apply_prompt_template("planner_execution", state)
+        messages = apply_prompt_template(locale+"/planner_execution", state)
         messages.append(HumanMessage(
             content=f"You need to design the execution plan based on the previous strategy report: {state.get('final_report', '')} and the company staff structure",
             name="system"))
     elif current_report_type == ReportType.FINANCE:
-        messages = apply_prompt_template("planner_finance", state)
+        messages = apply_prompt_template(locale+"/planner_finance", state)
     else:
-        messages = apply_prompt_template("planner_market", state)
+        messages = apply_prompt_template(locale+"/planner_market", state)
      
     research_topic = state.get("research_topic", "")
     logger.info(f"********Research topic: {research_topic}")
@@ -323,16 +326,21 @@ def coordinator_node(
     current_report_type = state.get("current_report_type", ReportType.MARKET)
     logging.info(f"********Current report type: {current_report_type}")
     logging.info(f"********Current State: {state}")
+    
+    # Get locale early
+    locale = state.get("locale", "zh-CN")  # Default locale if not specified
+    logger.info(f"********Locale: {locale}")
+    
     if current_report_type == ReportType.MARKET:
-        messages = apply_prompt_template("coordinator_market", state)
+        messages = apply_prompt_template(locale+"/coordinator_market", state)
     elif current_report_type == ReportType.STRATEGY:
-        messages = apply_prompt_template("coordinator_strategy", state)
+        messages = apply_prompt_template(locale+"/coordinator_strategy", state)
     elif current_report_type == ReportType.EXECUTION:
-        messages = apply_prompt_template("coordinator_execution", state)
+        messages = apply_prompt_template(locale+"/coordinator_execution", state)
     elif current_report_type == ReportType.FINANCE:
-        messages = apply_prompt_template("coordinator_finance", state)
+        messages = apply_prompt_template(locale+"/coordinator_finance", state)
     else:
-        messages = apply_prompt_template("coordinator_market", state)
+        messages = apply_prompt_template(locale+"/coordinator_market", state)
 
     configurable = Configuration.from_runnable_config(config)
     if current_report_type == ReportType.FINANCE:
@@ -356,7 +364,6 @@ def coordinator_node(
     logger.info(f"********After coordinator: Current state: {state}")
 
     goto = "__end__"
-    locale = state.get("locale", "zh-CN")  # Default locale if not specified
     research_topic = state.get("research_topic", "")
 
     if len(response.tool_calls) > 0:
@@ -371,7 +378,7 @@ def coordinator_node(
                 if tool_call.get("args", {}).get("locale") and tool_call.get(
                     "args", {}
                 ).get("research_topic"):
-                    locale = tool_call.get("args", {}).get("locale")
+                    # locale = tool_call.get("args", {}).get("locale")
                     research_topic = tool_call.get("args", {}).get("research_topic")
                     break
         except Exception as e:
@@ -408,20 +415,23 @@ def reporter_node(state: State, config: RunnableConfig):
     #     "locale": state.get("locale", "zh-CN"),
     # }
 
+    locale = state.get("locale", "zh-CN")
+    logger.info(f"********Locale: {locale}")
+
     current_report_type = state.get("current_report_type", ReportType.MARKET)
     if current_report_type == ReportType.MARKET:
-        invoke_messages = apply_prompt_template("reporter_market", state)
+        invoke_messages = apply_prompt_template(locale+"/reporter_market", state)
     elif current_report_type == ReportType.STRATEGY:
-        invoke_messages = apply_prompt_template("reporter_strategy", state)
+        invoke_messages = apply_prompt_template(locale+"/reporter_strategy", state)
     elif current_report_type == ReportType.EXECUTION:
-        invoke_messages = apply_prompt_template("reporter_execution", state)
+        invoke_messages = apply_prompt_template(locale+"/reporter_execution", state)
         invoke_messages.append(HumanMessage(
             content=f"IMPORTANT: The original strategy table should be kept the exact same as the previous strategy report, you need to add the execution plan (2 extra columns to the right of the table). Here's the original strategy table: {state.get('final_report', '')}",
             name="system"))
     elif current_report_type == ReportType.FINANCE:
-        invoke_messages = apply_prompt_template("reporter_finance", state)
+        invoke_messages = apply_prompt_template(locale+"/reporter_finance", state)
     else:
-        invoke_messages = apply_prompt_template("reporter_market", state)
+        invoke_messages = apply_prompt_template(locale+"/reporter_market", state)
     
     observations = state.get("observations", [])
 
@@ -625,6 +635,7 @@ async def _setup_and_execute_agent_step(
                 for tool_name in server_config["enabled_tools"]:
                     enabled_tools[tool_name] = server_name
 
+    locale = state.get("locale", "zh-CN")
     # Create and execute agent with MCP tools if available
     if mcp_servers:
         async with MultiServerMCPClient(mcp_servers) as client:
@@ -635,11 +646,11 @@ async def _setup_and_execute_agent_step(
                         f"Powered by '{enabled_tools[tool.name]}'.\n{tool.description}"
                     )
                     loaded_tools.append(tool)
-            agent = create_agent(agent_type, agent_type, loaded_tools, agent_type)
+            agent = create_agent(agent_type, agent_type, loaded_tools, locale+"/"+agent_type)
             return await _execute_agent_step(state, agent, agent_type)
     else:
         # Use default tools if no MCP servers are configured
-        agent = create_agent(agent_type, agent_type, default_tools, agent_type)
+        agent = create_agent(agent_type, agent_type, default_tools, locale+"/"+agent_type)
         return await _execute_agent_step(state, agent, agent_type)
 
 

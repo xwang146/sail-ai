@@ -2,16 +2,11 @@
 // SPDX-License-Identifier: MIT
 
 import { motion } from "framer-motion";
+import { useTranslation } from 'react-i18next';
 
 import { cn } from "~/lib/utils";
 
 import { Welcome } from "./welcome";
-
-const questions = [
-  "🇲🇾 马来西亚", "🇹🇭 泰国", "🇮🇩 印尼",
-  "🇻🇳 越南", "🇪🇺 欧洲", "🇺🇸 美国",
-  "🇸🇬 新加坡", "🇯🇵 日本", "🇵🇭 菲律宾"
-];
 
 export function ConversationStarter({
   className,
@@ -20,6 +15,20 @@ export function ConversationStarter({
   className?: string;
   onSend?: (message: string) => void;
 }) {
+  const { t } = useTranslation('chat');
+
+  const questions = [
+    t('countries.malaysia'),
+    t('countries.thailand'),
+    t('countries.indonesia'),
+    t('countries.vietnam'),
+    t('countries.europe'),
+    t('countries.usa'),
+    t('countries.singapore'),
+    t('countries.japan'),
+    t('countries.philippines')
+  ];
+
   return (
     <div className={cn("flex flex-col items-center", className)}>
       <div className="pointer-events-none fixed inset-0 flex items-center justify-center">
@@ -52,7 +61,7 @@ export function ConversationStarter({
         ))}
       </ul>
       <div className="text-muted-foreground text-center text-sm mt-4">
-        请在上方选择或者打字告诉我您想出海的国家/地区
+        {t('selectCountry')}
       </div>
     </div>
   );

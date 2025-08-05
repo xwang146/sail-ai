@@ -47,6 +47,7 @@ import {
 } from "~/core/store";
 import { parseJSON } from "~/core/utils";
 import { cn } from "~/lib/utils";
+import { useTranslation } from 'react-i18next';
 
 export function MessageListView({
   className,
@@ -252,6 +253,7 @@ function ResearchCard({
   researchId: string;
   onToggleResearch?: () => void;
 }) {
+  const { t } = useTranslation('chat');
   const reportId = useStore((state) => state.researchReportIds.get(researchId));
   const hasReport = reportId !== undefined;
   const reportGenerating = useStore(
@@ -260,10 +262,10 @@ function ResearchCard({
   const openResearchId = useStore((state) => state.openResearchId);
   const state = useMemo(() => {
     if (hasReport) {
-      return reportGenerating ? "正在生成报告..." : "报告已生成";
+      return reportGenerating ? t('generatingReport') : t('reportGenerated');
     }
-    return "调研中...";
-  }, [hasReport, reportGenerating]);
+    return t('researching');
+  }, [hasReport, reportGenerating, t]);
   const msg = useResearchMessage(researchId);
   const title = useMemo(() => {
     if (msg) {
@@ -283,9 +285,9 @@ function ResearchCard({
     <Card className={cn("w-full", className)}>
       <CardHeader>
         <CardTitle>
-          <RainbowText animated={state !== "报告已生成"}>
-            {title !== undefined && title !== "" ? title : "深度调研"}
-          </RainbowText>
+                  <RainbowText animated={state !== t('reportGenerated')}>
+          {title !== undefined && title !== "" ? title : t('deepResearch')}
+        </RainbowText>
         </CardTitle>
       </CardHeader>
       <CardFooter>
@@ -297,7 +299,7 @@ function ResearchCard({
             variant={!openResearchId ? "default" : "outline"}
             onClick={handleOpen}
           >
-            {researchId !== openResearchId ? "展示报告" : "关闭报告"}
+            {researchId !== openResearchId ? t('showReport') : t('closeReport')}
           </Button>
         </div>
       </CardFooter>
@@ -316,6 +318,7 @@ function ThoughtBlock({
   isStreaming?: boolean;
   hasMainContent?: boolean;
 }) {
+  const { t } = useTranslation('chat');
   const [isOpen, setIsOpen] = useState(true);
 
   const [hasAutoCollapsed, setHasAutoCollapsed] = useState(false);
@@ -359,7 +362,7 @@ function ThoughtBlock({
                   isStreaming ? "text-primary" : "text-foreground",
                 )}
               >
-                Deep Thinking
+                {t('deepThinking')}
               </span>
               {isStreaming && <LoadingAnimation className="ml-2 scale-75" />}
               <div className="flex-grow" />
@@ -413,7 +416,7 @@ function ThoughtBlock({
   );
 }
 
-const GREETINGS = ["太棒了", "非常好", "很棒"];
+const GREETINGS = ["excellent", "veryGood", "great"];
 function PlanCard({
   className,
   message,
@@ -432,6 +435,7 @@ function PlanCard({
   ) => void;
   waitForFeedback?: boolean;
 }) {
+  const { t } = useTranslation('chat');
   const plan = useMemo<{
     title?: string;
     thought?: string;
@@ -445,21 +449,21 @@ function PlanCard({
     message.content && message.content.trim() !== "",
   );
 
-  // 判断是否正在思考：有推理内容但还没有主要内容
+  // Determine if thinking: has reasoning content but no main content yet
   const isThinking = Boolean(reasoningContent && !hasMainContent);
 
-  // 判断是否应该显示计划：有主要内容就显示（无论是否还在流式传输）
+  // Determine if plan should be shown: show if has main content (regardless of streaming status)
   const shouldShowPlan = hasMainContent;
   const handleAccept = useCallback(async () => {
     if (onSendMessage) {
       onSendMessage(
-        `${GREETINGS[Math.floor(Math.random() * GREETINGS.length)]}! ${Math.random() > 0.5 ? "马上开始调研" : "现在开始调研"}`,
+        `${t('greetings.' + GREETINGS[Math.floor(Math.random() * GREETINGS.length)])}! ${Math.random() > 0.5 ? t('startResearch') : t('startResearchAlt')}`,
         {
           interruptFeedback: "accepted",
         },
       );
     }
-  }, [onSendMessage]);
+  }, [onSendMessage, t]);
   return (
     <div className={cn("w-full", className)}>
       {reasoningContent && (
@@ -482,7 +486,7 @@ function PlanCard({
                   {`### ${
                     plan.title !== undefined && plan.title !== ""
                       ? plan.title
-                      : "思考中..."
+                      : t('thinking')
                   }`}
                 </Markdown>
               </CardTitle>
@@ -555,6 +559,7 @@ function PodcastCard({
   className?: string;
   message: Message;
 }) {
+  const { t } = useTranslation('chat');
   const data = useMemo(() => {
     return JSON.parse(message.content ?? "");
   }, [message.content]);
@@ -576,20 +581,20 @@ function PodcastCard({
             {!hasError ? (
               <RainbowText animated={isGenerating}>
                 {isGenerating
-                  ? "Generating podcast..."
+                  ? t('podcast.generating')
                   : isPlaying
-                    ? "Now playing podcast..."
-                    : "Podcast"}
+                    ? t('podcast.nowPlaying')
+                    : t('podcast.podcast')}
               </RainbowText>
             ) : (
               <div className="text-red-500">
-                Error when generating podcast. Please try again.
+                {t('podcast.errorGenerating')}
               </div>
             )}
           </div>
           {!hasError && !isGenerating && (
             <div className="flex">
-              <Tooltip title="Download podcast">
+              <Tooltip title={t('podcast.downloadPodcast')}>
                 <Button variant="ghost" size="icon" asChild>
                   <a
                     href={audioUrl}

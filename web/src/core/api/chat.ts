@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { env } from "~/env";
+import i18n from '~/i18n';
 
 import type { MCPServerMetadata } from "../mcp";
 import type { Resource } from "../messages";
@@ -45,9 +46,14 @@ export async function* chatStream(
     return yield* chatReplayStream(userMessage, params, options);
   
   try{
+    // Get current locale from i18n
+    const currentLocale = i18n.language || 'zh';
+    const locale = currentLocale === 'zh' ? 'zh-CN' : 'en-US';
+    
     const stream = fetchStream(resolveServiceURL("chat/stream"), {
       body: JSON.stringify({
         messages: [{ role: "user", content: userMessage }],
+        locale: locale,
         ...params,
       }),
       signal: options.abortSignal,

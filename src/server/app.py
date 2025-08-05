@@ -85,6 +85,7 @@ async def chat_stream(request: ChatRequest):
             request.enable_background_investigation,
             request.report_style,
             request.enable_deep_thinking,
+            request.locale,
         ),
         media_type="text/event-stream",
     )
@@ -103,6 +104,7 @@ async def _astream_workflow_generator(
     enable_background_investigation: bool,
     report_style: ReportStyle,
     enable_deep_thinking: bool,
+    locale: str,
 ):
     # Add global config message to the beginning of messages if it doesn't exist
     # if not any(msg.get("name") == "user_config" for msg in messages):
@@ -127,6 +129,7 @@ async def _astream_workflow_generator(
         "auto_accepted_plan": auto_accepted_plan,
         "enable_background_investigation": enable_background_investigation,
         "research_topic": "",
+        "locale": locale,
     }
     if not auto_accepted_plan and interrupt_feedback:
         resume_msg = f"[{interrupt_feedback}]"
@@ -159,10 +162,7 @@ async def _astream_workflow_generator(
                         "role": "assistant",
                         "content": event_data["__interrupt__"][0].value,
                         "finish_reason": "interrupt",
-                        "options": [
-                            {"text": "修改计划", "value": "edit_plan"},
-                            {"text": "开始调研", "value": "accepted"},
-                        ],
+                        "options": get_interrupt_options_text(locale),
                     },
                 )
             continue
@@ -207,6 +207,19 @@ async def _astream_workflow_generator(
                 # AI Message - Raw message tokens
                 yield _make_event("message_chunk", event_stream_message)
 
+
+def get_interrupt_options_text(locale: str) -> list[dict[str, str]]:
+    """Get interrupt options text based on locale."""
+    if locale == "zh-CN":
+        return [
+            {"text": "修改计划", "value": "edit_plan"},
+            {"text": "开始调研", "value": "accepted"},
+        ]
+    else:  # en-US or other locales
+        return [
+            {"text": "Edit Plan", "value": "edit_plan"},
+            {"text": "Start Research", "value": "accepted"},
+        ]
 
 def _make_event(event_type: str, data: dict[str, any]):
     if data.get("content") == "":

@@ -29,6 +29,7 @@ import type { ToolCallRuntime } from "~/core/messages";
 import { useMessage, useStore } from "~/core/store";
 import { parseJSON } from "~/core/utils";
 import { cn } from "~/lib/utils";
+import { useTranslation } from 'react-i18next';
 
 export function ResearchActivitiesBlock({
   className,
@@ -122,6 +123,7 @@ type SearchResult =
     };
 
 function WebSearchToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
+  const { t } = useTranslation('chat');
   const searching = useMemo(() => {
     return toolCall.result === undefined;
   }, [toolCall.result]);
@@ -159,7 +161,7 @@ function WebSearchToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
           animated={searchResults === undefined}
         >
           <Search size={16} className={"mr-2"} />
-          <span>正在搜索&nbsp;</span>
+          <span>{t('research.searching')}&nbsp;</span>
           <span className="max-w-[500px] overflow-hidden text-ellipsis whitespace-nowrap">
             {(toolCall.args as { query: string }).query}
           </span>
@@ -238,6 +240,7 @@ function WebSearchToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
 }
 
 function CrawlToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
+  const { t } = useTranslation('chat');
   const url = useMemo(
     () => (toolCall.args as { url: string }).url,
     [toolCall.args],
@@ -251,7 +254,7 @@ function CrawlToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
           animated={toolCall.result === undefined}
         >
           <BookOpenText size={16} className={"mr-2"} />
-          <span>Reading</span>
+          <span>{t('research.reading')}</span>
         </RainbowText>
       </div>
       <ul className="mt-2 flex flex-wrap gap-4">
@@ -279,6 +282,7 @@ function CrawlToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
 }
 
 function RetrieverToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
+  const { t } = useTranslation('chat');
   const searching = useMemo(() => {
     return toolCall.result === undefined;
   }, [toolCall.result]);
@@ -292,7 +296,7 @@ function RetrieverToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
       <div className="font-medium italic">
         <RainbowText className="flex items-center" animated={searching}>
           <Search size={16} className={"mr-2"} />
-          <span>Retrieving documents from RAG&nbsp;</span>
+          <span>{t('research.retrievingDocuments')}&nbsp;</span>
           <span className="max-w-[500px] overflow-hidden text-ellipsis whitespace-nowrap">
             {(toolCall.args as { keywords: string }).keywords}
           </span>
@@ -337,6 +341,7 @@ function RetrieverToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
 }
 
 function PythonToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
+  const { t } = useTranslation('chat');
   const code = useMemo<string | undefined>(() => {
     return (toolCall.args as { code?: string }).code;
   }, [toolCall.args]);
@@ -349,7 +354,7 @@ function PythonToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
           className="text-base font-medium italic"
           animated={toolCall.result === undefined}
         >
-          Running Python code
+          {t('research.runningPythonCode')}
         </RainbowText>
       </div>
       <div>
@@ -373,6 +378,7 @@ function PythonToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
 }
 
 function PythonToolCallResult({ result }: { result: string }) {
+  const { t } = useTranslation('chat');
   const { resolvedTheme } = useTheme();
   const hasError = useMemo(
     () => result.includes("Error executing code:\n"),
@@ -399,7 +405,7 @@ function PythonToolCallResult({ result }: { result: string }) {
   return (
     <>
       <div className="mt-4 font-medium italic">
-        {hasError ? "Error when executing the above code" : "Execution output"}
+        {hasError ? t('research.errorExecutingCode') : t('research.executionOutput')}
       </div>
       <div className="bg-accent mt-2 max-h-[400px] max-w-[calc(100%-120px)] overflow-y-auto rounded-md p-2 text-sm">
         <SyntaxHighlighter
@@ -420,6 +426,7 @@ function PythonToolCallResult({ result }: { result: string }) {
 }
 
 function MCPToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
+  const { t } = useTranslation('chat');
   const tool = useMemo(() => findMCPTool(toolCall.name), [toolCall.name]);
   const { resolvedTheme } = useTheme();
   return (
@@ -435,7 +442,7 @@ function MCPToolCall({ toolCall }: { toolCall: ToolCallRuntime }) {
                     className="pr-0.5 text-base font-medium italic"
                     animated={toolCall.result === undefined}
                   >
-                    Running {toolCall.name ? toolCall.name + "()" : "MCP tool"}
+                    {toolCall.name ? toolCall.name + "()" : t('research.runningMCPTool')}
                   </RainbowText>
                 </div>
               </Tooltip>

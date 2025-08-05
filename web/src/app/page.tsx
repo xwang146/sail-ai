@@ -10,11 +10,15 @@ import { CaseStudySection } from "./landing/sections/case-study-section";
 import { CoreFeatureSection } from "./landing/sections/core-features-section";
 import { JoinCommunitySection } from "./landing/sections/join-community-section";
 import { MultiAgentSection } from "./landing/sections/multi-agent-section";
+// import { LanguageToggle } from "~/components/deer-flow/language-toggle";
 
 export default function HomePage() {
   return (
     <div className="flex flex-col items-center">
       {/* <SiteHeader /> */}
+      {/* <header className="fixed top-0 left-0 flex h-12 w-full items-center justify-end px-4 z-50">
+        <LanguageToggle />
+      </header> */}
       <main className="container flex flex-col items-center justify-center gap-56">
         
         {/* <Jumbotron />

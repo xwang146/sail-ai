@@ -4,6 +4,7 @@
 import { motion } from "framer-motion";
 import { Blocks, PencilRuler, Trash } from "lucide-react";
 import { useCallback, useState } from "react";
+import { useTranslation } from 'react-i18next';
 
 import { Tooltip } from "~/components/deer-flow/tooltip";
 import { Button } from "~/components/ui/button";
@@ -16,6 +17,7 @@ import { AddMCPServerDialog } from "../dialogs/add-mcp-server-dialog";
 import type { Tab } from "./types";
 
 export const MCPTab: Tab = ({ settings, onChange }) => {
+  const { t } = useTranslation('settings');
   const [servers, setServers] = useState<MCPServerMetadata[]>(
     settings.mcp.servers,
   );
@@ -82,7 +84,7 @@ export const MCPTab: Tab = ({ settings, onChange }) => {
             target="_blank"
             href="https://modelcontextprotocol.io/"
           >
-            learn more about MCP.
+            {t('learnMoreAboutMCP')}
           </a>
         </div>
       </header>

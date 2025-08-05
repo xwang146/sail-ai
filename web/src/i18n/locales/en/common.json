@@ -1,0 +1,24 @@
+{
+  "getStarted": "Get Started",
+  "learnMore": "Learn More",
+  "close": "Close",
+  "edit": "Edit",
+  "copy": "Copy",
+  "download": "Download",
+  "cancel": "Cancel",
+  "save": "Save",
+  "loading": "Loading...",
+  "error": "Error",
+  "success": "Success",
+  "send": "Send",
+  "stop": "Stop",
+  "language": "Language",
+  "chinese": "中文",
+  "english": "English",
+  "theme": {
+    "toggleTheme": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  }
+} 

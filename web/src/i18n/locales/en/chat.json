@@ -1,0 +1,61 @@
+{
+  "welcome": "👋 Boss! I'm Fimo AI Overseas Assistant",
+  "welcomeDescription": "I can provide company overseas expansion strategy. Let me help you explore the unlimited possibilities of overseas markets!",
+  "loading": "Fimo AI Assistant is loading...",
+  "showReport": "Show Report",
+  "closeReport": "Close Report",
+  "startResearch": "Start Research Now",
+  "startResearchAlt": "Begin Research",
+  "backgroundInvestigation": "Background Investigation Mode",
+  "backgroundInvestigationOn": "On",
+  "backgroundInvestigationOff": "Off",
+  "downloadReport": "Download Report",
+  "editReport": "Edit Report",
+  "copyReport": "Copy Report",
+  "selectCountry": "Please select a country/region above or type to tell me where you want to expand overseas",
+  "countries": {
+    "malaysia": "🇲🇾 Malaysia",
+    "thailand": "🇹🇭 Thailand",
+    "indonesia": "🇮🇩 Indonesia",
+    "vietnam": "🇻🇳 Vietnam",
+    "europe": "🇪🇺 Europe",
+    "usa": "🇺🇸 United States",
+    "singapore": "🇸🇬 Singapore",
+    "japan": "🇯🇵 Japan",
+    "philippines": "🇵🇭 Philippines"
+  },
+  "thinking": "Thinking...",
+  "generatingReport": "Generating report...",
+  "reportGenerated": "Report generated",
+  "researching": "Researching...",
+  "deepResearch": "Deep Research",
+  "deepThinking": "Deep Thinking",
+  "greetings": {
+    "excellent": "Excellent",
+    "veryGood": "Very Good",
+    "great": "Great"
+  },
+  "podcast": {
+    "generating": "Generating podcast...",
+    "nowPlaying": "Now playing podcast...",
+    "podcast": "Podcast",
+    "downloadPodcast": "Download podcast",
+    "errorGenerating": "Error when generating podcast. Please try again."
+  },
+  "research": {
+    "searching": "Searching",
+    "reading": "Reading",
+    "retrievingDocuments": "Retrieving documents from RAG",
+    "runningPythonCode": "Running Python code",
+    "errorExecutingCode": "Error when executing the above code",
+    "executionOutput": "Execution output",
+    "runningMCPTool": "Running MCP tool"
+  },
+  "tabs": {
+    "report": "Report",
+    "activities": "Research Process"
+  },
+  "errors": {
+    "wordConversionFailed": "Word document conversion failed"
+  }
+} 

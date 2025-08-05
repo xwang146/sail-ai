@@ -5,6 +5,7 @@
 
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useTranslation } from 'react-i18next';
 
 import { Button } from "~/components/ui/button";
 import {
@@ -19,10 +20,11 @@ import { Tooltip } from "./tooltip";
 
 export function ThemeToggle() {
   const { theme = "system", setTheme } = useTheme();
+  const { t } = useTranslation('common');
 
   return (
     <DropdownMenu>
-      <Tooltip title="切换背景色">
+      <Tooltip title={t('theme.toggleTheme')}>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon">
             <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
@@ -38,7 +40,7 @@ export function ThemeToggle() {
               theme === "light" ? "font-bold" : "text-muted-foreground",
             )}
           >
-            浅色
+            {t('theme.light')}
           </span>
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("dark")}>
@@ -48,7 +50,7 @@ export function ThemeToggle() {
               theme === "dark" ? "font-bold" : "text-muted-foreground",
             )}
           >
-            深色
+            {t('theme.dark')}
           </span>
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("system")}>
@@ -58,7 +60,7 @@ export function ThemeToggle() {
               theme === "system" ? "font-bold" : "text-muted-foreground",
             )}
           >
-            系统
+            {t('theme.system')}
           </span>
         </DropdownMenuItem>
       </DropdownMenuContent>

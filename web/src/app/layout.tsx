@@ -9,14 +9,15 @@ import localFont from "next/font/local";
 import Script from "next/script";
 
 import { ThemeProviderWrapper } from "~/components/deer-flow/theme-provider-wrapper";
+import { I18nProvider } from "~/components/providers/i18n-provider";
 import { env } from "~/env";
 
-import { Toaster } from "../components/deer-flow/toaster";
+import { Toaster } from "~/components/deer-flow/toaster";
 
 export const metadata: Metadata = {
-  title: "飞猫AI出海助手",
+  title: "Fimo AI Overseas Assistant",
   description:
-    "一个可以帮助中国企业制定出海战略的友好AI助手",
+    "A friendly AI assistant that helps Chinese companies develop overseas strategies",
     // icons: [{ rel: "icon", url: "/favicon.ico" }],
   // <link rel="shortcut icon" href="/favicon.ico" />
 };
@@ -50,7 +51,9 @@ export default async function RootLayout({
         </Script>
       </head>
       <body className="bg-app">
-        <ThemeProviderWrapper>{children}</ThemeProviderWrapper>
+        <I18nProvider>
+          <ThemeProviderWrapper>{children}</ThemeProviderWrapper>
+        </I18nProvider>
         <Toaster />
         {
           // NO USER BEHAVIOR TRACKING OR PRIVATE DATA COLLECTION BY DEFAULT

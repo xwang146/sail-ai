@@ -2,10 +2,13 @@
 // SPDX-License-Identifier: MIT
 
 import { motion } from "framer-motion";
+import { useTranslation } from 'react-i18next';
 
 import { cn } from "~/lib/utils";
 
 export function Welcome({ className }: { className?: string }) {
+  const { t } = useTranslation('chat');
+
   return (
     <div className="-mt-24">
     <motion.div
@@ -15,10 +18,10 @@ export function Welcome({ className }: { className?: string }) {
       animate={{ opacity: 1, scale: 1 }}
     >
       <h3 className="mb-2 text-center text-3xl font-medium">
-        👋 老板你好！我是飞猫出海AI助手
+        {t('welcome')}
       </h3>
       <div className="text-muted-foreground px-4 text-center text-lg">
-        很高兴能为您服务！我是基于前沿AI技术的出海战略规划助手，让我来帮你探索海外市场的无限可能吧！
+        {t('welcomeDescription')}
       </div>
     </motion.div>
     </div>

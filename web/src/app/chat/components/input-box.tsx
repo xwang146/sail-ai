@@ -24,6 +24,7 @@ import {
   useMessageIds,
 } from "~/core/store";
 import { cn } from "~/lib/utils";
+import { useTranslation } from 'react-i18next';
 
 export function InputBox({
   className,
@@ -49,6 +50,7 @@ export function InputBox({
   onRemoveFeedback?: () => void;
 
 }) {
+  const { t } = useTranslation('common');
   const enableDeepThinking = useSettingsStore(
     (state) => state.general.enableDeepThinking,
   );
@@ -299,7 +301,7 @@ export function InputBox({
               )}
             </Button>
           </Tooltip> */}
-          <Tooltip title={responding ? "停止" : "发送"}>
+          <Tooltip title={responding ? t('stop') : t('send')}>
             <Button
               variant="outline"
               size="icon"

@@ -8,6 +8,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Suspense } from "react";
 import { useEffect } from "react";
+import { useTranslation } from 'react-i18next';
 
 import { Button } from "~/components/ui/button";
 import { resolveServiceURL } from "~/core/api/resolve-service-url";
@@ -16,18 +17,24 @@ import { env } from "~/env";
 import { Logo } from "../../components/deer-flow/logo";
 import { ThemeToggle } from "../../components/deer-flow/theme-toggle";
 import { Tooltip } from "../../components/deer-flow/tooltip";
+import { LanguageToggle } from "~/components/deer-flow/language-toggle";
 import { SettingsDialog } from "../settings/dialogs/settings-dialog";
 
 const Main = dynamic(() => import("./main"), {
   ssr: false,
-  loading: () => (
-    <div className="flex h-full w-full items-center justify-center">
-      飞猫出海AI助手正在加载中...
-    </div>
-  ),
+  loading: () => {
+    const { t } = useTranslation('chat');
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        {t('loading')}
+      </div>
+    );
+  },
 });
 
 export default function HomePage() {
+  const { t } = useTranslation('chat');
+
   useEffect(() => {
     // 在页面上显示环境信息
     console.log("=== 环境变量调试信息 ===");
@@ -57,7 +64,8 @@ export default function HomePage() {
             <SettingsDialog />
           </Suspense> */}
         </div>
-        <div className="flex items-center">
+        <div className="flex items-center gap-2">
+          <LanguageToggle />
           <ThemeToggle />
         </div>
       </header>

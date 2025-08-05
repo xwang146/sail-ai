@@ -1,0 +1,24 @@
+{
+  "getStarted": "开始使用",
+  "learnMore": "了解更多",
+  "close": "关闭",
+  "edit": "编辑",
+  "copy": "复制",
+  "download": "下载",
+  "cancel": "取消",
+  "save": "保存",
+  "loading": "加载中...",
+  "error": "错误",
+  "success": "成功",
+  "send": "发送",
+  "stop": "停止",
+  "language": "语言",
+  "chinese": "中文",
+  "english": "English",
+  "theme": {
+    "toggleTheme": "切换背景色",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "系统"
+  }
+} 

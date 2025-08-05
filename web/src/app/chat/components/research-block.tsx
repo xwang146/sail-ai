@@ -13,6 +13,7 @@ import { resolveServiceURL } from "~/core/api/resolve-service-url";
 import { useReplay } from "~/core/replay";
 import { closeResearch, listenToPodcast, useStore } from "~/core/store";
 import { cn } from "~/lib/utils";
+import { useTranslation } from 'react-i18next';
 
 import { ResearchActivitiesBlock } from "./research-activities-block";
 import { ResearchReportBlock } from "./research-report-block";
@@ -24,6 +25,8 @@ export function ResearchBlock({
   className?: string;
   researchId: string | null;
 }) {
+  const { t } = useTranslation('chat');
+  const { t: tCommon } = useTranslation('common');
   const reportId = useStore((state) =>
     researchId ? state.researchReportIds.get(researchId) : undefined,
   );
@@ -115,7 +118,7 @@ export function ResearchBlock({
       
       // Log error message for debugging
       const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
-      console.log(`Word 文档转换失败: ${errorMessage}`);
+      console.log(`${t('errors.wordConversionFailed')}: ${errorMessage}`);
       
       // Fallback to markdown download if conversion fails
       const now = new Date();
@@ -165,7 +168,7 @@ export function ResearchBlock({
                   <Headphones />
                 </Button>
               </Tooltip> */}
-              <Tooltip title="编辑">
+              <Tooltip title={t('editReport')}>
                 <Button
                   className="text-gray-400"
                   size="icon"
@@ -176,7 +179,7 @@ export function ResearchBlock({
                   {editing ? <Undo2 /> : <Pencil />}
                 </Button>
               </Tooltip>
-              <Tooltip title="复制">
+              <Tooltip title={t('copyReport')}>
                 <Button
                   className="text-gray-400"
                   size="icon"
@@ -186,7 +189,7 @@ export function ResearchBlock({
                   {copied ? <Check /> : <Copy />}
                 </Button>
               </Tooltip>
-              <Tooltip title="下载报告">
+              <Tooltip title={t('downloadReport')}>
                 <Button
                   className="text-gray-400"
                   size="icon"
@@ -198,7 +201,7 @@ export function ResearchBlock({
               </Tooltip>
             </>
           )}
-          <Tooltip title="关闭">
+          <Tooltip title={tCommon('close')}>
             <Button
               className="text-gray-400"
               size="sm"
@@ -223,10 +226,10 @@ export function ResearchBlock({
                 value="report"
                 disabled={!hasReport}
               >
-                报告
+                {t('tabs.report')}
               </TabsTrigger>
               <TabsTrigger className="px-8" value="activities">
-                调研过程
+                {t('tabs.activities')}
               </TabsTrigger>
             </TabsList>
           </div>
